@@ -35,7 +35,7 @@
     if (parent.length == 0) $('#modstats').append(`<div class="modStatBox" id='${stat.mod_id}'>${img}<div id="stat-${stat.mod_id}">${statinfo}</div></div>`);
     else {
       if (imgelement.length == 0) parent.prepend(img);
-      if (statelement.length == 0) $(`<div id="stat-${stat.mod_id}"${statinfo}</div>`).insertAfter("#img-"+stat.mod_id);
+      if (statelement.length == 0) $(`<div id="stat-${stat.mod_id}">${statinfo}</div>`).insertAfter("#img-"+stat.mod_id);
       else statelement.html(statinfo);
       let u = [];
       for (let i in (player_count_region[stat.mod_id]||{})) u.push(i);
@@ -85,7 +85,7 @@
     modStats.append($("#modstats>#welcome-text")[0] || '<p style="text-align:center;font-size:15pt" id="welcome-text">Loading data...</p>');
     mods.forEach(mod => modStats.append($("#modstats>.modStatBox#"+mod.mod_id)));
     let elist = $("#modstats>*");
-    while (elist.length > mods.length + 1) $(Array.prototype.shift.call(list)).remove();
+    while (elist.length > mods.length + 1) $(Array.prototype.shift.call(elist)).remove();
     if (mods.length == 0) showText("No mods shown");
     else showText()
   }, count = function() {
@@ -172,7 +172,7 @@
       icon: `https://starblast.data.neuronality.com/modding/img/${mod.mod_id}.jpg`,
       tag: "newMod"
     }
-    audioAlert.play();
+    audioAlert.play().catch(function(){});
     try {sw.showNotification(title, options)}
     catch(e) {
       try {new Notification(title, options)}
@@ -193,11 +193,11 @@
     });
     else applyNotif();
   }, handleNotification = function(func) {
-    let notif = Notification.requestPermission, handler = typeof func == "function"?func:function(){};
+    let handler = typeof func == "function"?func:function(){};
     try {
-      notif().then(handler);
+      Notification.requestPermission().then(handler);
     } catch(e) {
-      handler(notif());
+      try { handler(Notification.requestPermission(handler)) } catch(ex) { handler("denied") }
     }
   }, applyNotif = function() {
     localData.setItem("mod-notif",notif_enabled);
@@ -222,5 +222,6 @@
   window.addEventListener("resize", adjustwidth);
   checknotifEnabled(!0);
   notif_box.on("change",function(){checknotifEnabled()});
-  setInterval(checkUpdate,1)
+  checkUpdate();
+  setInterval(checkUpdate,1000)
 })();

@@ -1,8 +1,13 @@
 addServiceWorker("sw.js");
 window.addEventListener("load", function(){
 	$("#init").css("font-family", "SBGlyphs");
+	let fontWait = 0;
 	let it = setInterval(function () {
-		if (document.fonts.check("12px 'SBGlyphs'")) {
+		// Safety valve: if the SBGlyphs webfont never becomes available
+		// (blocked CDN, offline, ...), start anyway instead of hanging on
+		// the "Initializating..." screen forever.
+		if (document.fonts.check("12px 'SBGlyphs'") || ++fontWait > 30) {
+			if (fontWait > 30 && !document.fonts.check("12px 'SBGlyphs'")) $("#init").css("font-family", "");
 			var updateSizeNeeded, presets = [
 				{value: "preview", size: 112},
 				{value: "event", size: 34},
@@ -400,7 +405,8 @@ window.addEventListener("load", function(){
 			$("#customization").on("click", () => customModal.css("display", "block"));
 			$("#customization-modal > #modal-bg").on("click", () => customModal.css("display", "none"));
 			$(window).on("resize", function(){
-				if (updateSizeNeeded) applySize()
+				// refit sizes that depend on the window (e.g. the leaderboard preset)
+				if (updateSizeNeeded || (URLParser.current.preset && typeof URLParser.current.preset.data.size === "function")) applySize()
 			});
 			$("#apply-res").on("click", function() {
 				applySize()
@@ -482,6 +488,9 @@ window.addEventListener("load", function(){
 				}
 				else switch (event.keyCode) {
 					default:
+						// don't hijack arrow keys while the user is typing
+						let target = event.target;
+						if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) break;
 						let handler = (Object.values(nav_key_actions).find(action => action.keyCode == event.keyCode)||{}).handler;
 						if (typeof handler == "function") handler();
 				}

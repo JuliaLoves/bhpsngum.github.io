@@ -153,7 +153,7 @@
   try {
     IPs = loadLocal("server-ips") || {}
     let timestamp = Number(IPs.timestamp);
-    if (!timestamp || Date.now() - timestamp > timeout) IPs = {timestamp: Date.now()}
+    if (!timestamp || Date.now() - timestamp > ips_timeout * 1000) IPs = {timestamp: Date.now()}
     saveLocal("server-ips", IPs)
   } catch (e) {}
   for (let region of regions) {
@@ -168,6 +168,7 @@
   }
   checkSelections(true);
   window.addEventListener("resize", adjustwidth);
-  setInterval(checkUpdate,1);
+  checkUpdate();
+  setInterval(checkUpdate,1000);
   addToolPage(null,"1%","1%",null)
 })();

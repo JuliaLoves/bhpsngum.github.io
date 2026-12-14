@@ -229,12 +229,12 @@
     try {
       const raw = (inputCM.getValue() || store.getItem(KEY_INPUT) || "");
       if (!raw.trim()) {
-        if (forced) {
-          $output.value = "";
-          setStatus("");
-        } else {
-          setStatus("No input.");
-        }
+      if (forced) {
+        outputCM.setValue("");
+        setStatus("");
+      } else {
+        setStatus("No input.");
+      }
         store.setItem(KEY_INPUT, raw);
         return;
       }
@@ -245,7 +245,7 @@
       store.setItem(KEY_INPUT, raw);
     } catch (e) {
       if (forced) {
-        $output.value = "";
+        outputCM.setValue("");
         setStatus("");
         return;
       }

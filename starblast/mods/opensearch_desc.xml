@@ -3,7 +3,7 @@
   <ShortName>Starblast Mods by Name</ShortName>
   <Description>Search archived mods by name</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="16" height="16" type="image/x-icon">https://bhpsngum.github.io/starblast/mods/favicon.ico</Image>
+  <Image width="16" height="16" type="image/x-icon">https://julialoves.github.io/bhpsngum.github.io/starblast/mods/favicon.ico</Image>
   <Url type="text/html" method="get" template="https://julialoves.github.io/bhpsngum.github.io/starblast/mods/?search&amp;name={searchTerms}" />
-  <moz:SearchForm>https://bhpsngum.github.io/starblast/mods/</moz:SearchForm>
+  <moz:SearchForm>https://julialoves.github.io/bhpsngum.github.io/starblast/mods/</moz:SearchForm>
 </OpenSearchDescription>

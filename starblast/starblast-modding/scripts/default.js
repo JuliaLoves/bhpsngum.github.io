@@ -47,13 +47,19 @@
       }
   }
 
+  // Match the docs root whether the site is served from a domain root or
+  // from a GitHub Pages project subpath (e.g. /repo-name/starblast/...).
+  const docsRoot = (window.location.pathname.match(/^(.*\/starblast\/starblast-modding\/)/) || [])[1] || "/starblast/starblast-modding/";
+  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const withinDocs = new RegExp("^" + escapeRe(docsRoot) + ".+/");
+
   document.querySelectorAll("a").forEach(function (e) {
     let pathname = "/", hostname = "";
     try { ({ pathname, hostname } = new URL(e.href)) } catch (e) {}
-    if (hostname !== window.location.hostname || !pathname.startsWith("/starblast/starblast-modding/")) e.setAttribute("target", "_blank");
-    else if (!pathname.match(/^\/starblast\/starblast\-modding\/.+?\//)) e.href = "javascript:void(0);";
+    if (hostname !== window.location.hostname || !pathname.startsWith(docsRoot)) e.setAttribute("target", "_blank");
+    else if (!withinDocs.test(pathname)) e.href = "javascript:void(0);";
     else {
-      let test = pathname.match(/^\/starblast\/starblast\-modding\/(.+?)\/CHANGELOG.md/);
+      let test = pathname.startsWith(docsRoot) ? pathname.slice(docsRoot.length).match(/^(.+?)\/CHANGELOG\.md$/) : null;
       if (test) {
         e.href = `https://github.com/Bhpsngum/starblast-modding/blob/${test[1]}/CHANGELOG.md`;
         e.target = "_blank";

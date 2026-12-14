@@ -1,12 +1,14 @@
+// Paths are relative to this service worker's location so they resolve
+// correctly both on a root domain and on a GitHub Pages project site.
 var imports = [
-  "/starblast/mapeditor/",
-  "/starblast/mapeditor/index.html",
-  "/starblast/mapeditor/icon_dark.png",
-  "/starblast/mapeditor/icon_light.png",
-  "/starblast/mapeditor/Asteroid.png",
-  "/starblast/mapeditor/style.css",
-  "/starblast/mapeditor/mapeditor.json",
-  "/serviceWorker.js",
+  "./",
+  "./index.html",
+  "./icon_dark.png",
+  "./icon_light.png",
+  "./Asteroid.png",
+  "./style.css",
+  "./mapeditor.json",
+  "../../serviceWorker.js",
   "https://cdn.jsdelivr.net/gh/jquery/jquery/dist/jquery.min.js",
   "https://cdn.jsdelivr.net/gh/marcj/css-element-queries/src/ResizeSensor.min.js",
   "https://cdn.jsdelivr.net/gh/pieroxy/lz-string/libs/lz-string.min.js",
@@ -15,10 +17,10 @@ var imports = [
   "https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/mode-javascript.js",
   "https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/theme-monokai.js",
   "https://cdn.jsdelivr.net/gh/tombigel/detect-zoom/detect-zoom.min.js",
-  "/starblast/mapeditor/script.js",
-  "/starblast/mapeditor/presets.js",
-  "/starblast/mapeditor/MapCreatorbyID.js",
-  "/starblast/mapeditor/RandomMaze.js"
+  "./script.js",
+  "./presets.js",
+  "./MapCreatorbyID.js",
+  "./RandomMaze.js"
 ];
 
 const cacheName = "MapEditorCaches";

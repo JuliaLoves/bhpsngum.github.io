@@ -1405,7 +1405,7 @@ window.t = (function(){
   StarblastMap.background.checkExport(!0);
   StarblastMap.border.check(!0);
   StarblastMap.background.checkGlobal(!0);
-  StarblastMap.Asteroids.template.src = "/starblast/mapeditor/Asteroid.png";
+  StarblastMap.Asteroids.template.src = "Asteroid.png";
   $("#asChoose").html(`<div class="button-grid"><button id="dragMode"><i class="fas fa-fw fa-mouse-pointer"></i></button><button id="asc0"><i class="fas fa-fw fa-eraser"></i></button>`+Array(9).fill(0).map((x,i) => `<button id='asc${i+1}'><canvas id="as${i+1}" class="as"></canvas></button>`).join("")+`<button id='randomSize'><i class="fas fa-fw fa-dice"></i></button></div>`);
   try {
     let mr = ["h","v","d1","d2"],mdesc = ["horizontal","vertical","diagonal1","diagonal2"];

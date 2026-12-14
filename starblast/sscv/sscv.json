@@ -4,12 +4,12 @@
   "description": "A tool to convert Ship Mod Export code to some other text/codes",
   "icons": [
     {
-      "src": "/starblast/sscv/icon.png",
+      "src": "icon.png",
       "sizes": "225x225",
       "type": "image/png"
     }
   ],
-  "start_url": "/starblast/sscv/index.html",
+  "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",
   "theme_color": "#666666",

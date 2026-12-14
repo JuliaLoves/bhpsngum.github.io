@@ -5,8 +5,8 @@ const PRECACHE = [
   "./style.css",
   "./script.js",
   "./sscv.json",
-  "./icon.jpg",
-  "./favicon.jpg",
+  "./icon.png",
+  "./favicon.ico",
 
   "https://cdn.jsdelivr.net/gh/jquery/jquery/dist/jquery.min.js",
   "https://unpkg.com/json5@2/dist/index.min.js",

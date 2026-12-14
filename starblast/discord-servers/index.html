@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Starblast Discord Servers List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A list of all Starblast Discord clans and communities, filterable by region and server type.">
+    <meta name="author" content="Bhpsngum">
+    <meta property="og:site_name" content="Starblast Tools and Utilities">
+    <meta property="og:title" content="Starblast Discord Servers List">
+    <meta name="twitter:title" content="Starblast Discord Servers List">
+    <meta property="og:description" content="A list of all Starblast Discord clans and communities, filterable by region and server type.">
+    <meta property="og:image" content="https://julialoves.github.io/bhpsngum.github.io/starblast/discord-servers/preview.png">
+    <meta name="twitter:description" content="A list of all Starblast Discord clans and communities, filterable by region and server type.">
+    <meta name="twitter:image" content="https://julialoves.github.io/bhpsngum.github.io/starblast/discord-servers/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico">
+    <!-- <link rel="manifest" href="placeholder.json"> -->
+    <script src="../../serviceWorker.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/jquery/jquery/dist/jquery.min.js" type="text/javascript"></script>
+    <script src="../toolPage.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZQRTRBNZS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-9ZQRTRBNZS');
+    </script>
+  </head>
+  <body>
+    <h1 id="title">Starblast Discord Servers List</h1>
+    <p id="comment">Update regularly - Make sure to check it everyday for new servers!</p>
+    <div id="blocker" style="display:none">
+      <div id="modal">
+        <div id="modalheader">
+            <button id="close" title="Close">&nbsp;&times;</button>
+            <p id="modaltitle"></p>
+        </div>
+        <div id="modalcontent"></div>
+      </div>
+    </div>
+    <div id="filter">
+      <fieldset class = "chooser" id="regions">
+        <legend>Server Active Region</legend>
+      </fieldset>
+      <fieldset class = "chooser" id="servertypes">
+        <legend>Server Type</legend>
+      </fieldset>
+      <p>Can't find your discord server? <a href="../../redirect/index.html?id=clans_project" target="_blank" rel="noopener noreferrer">Add new servers here</a></p>
+    </div>
+    <table id="servers-list"></table>
+    <script src="script.js" type="text/javascript"></script>
+  </body>
+</html>

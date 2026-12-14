@@ -1,10 +1,74 @@
 [
-  "mapeditor",
-  "mods",
-  "mods/stats",
-  "ship-tree-path-finder",
-  "sscv",
-  "ecp",
-  "serverstatus",
-  "starblast-modding"
+  {
+    "dir": "mapeditor",
+    "name": "Starblast Map Editor",
+    "description": "Create and edit custom Starblast maps — presets, random mazes and a live preview built in.",
+    "preview": "preview.png",
+    "category": "creation",
+    "tags": ["map", "editor", "creator", "maze", "preset", "custom game"]
+  },
+  {
+    "dir": "mods",
+    "name": "Starblast Mods Archive",
+    "description": "A regularly updated storage of Starblast mods.",
+    "preview": "preview.png",
+    "category": "modding",
+    "tags": ["mods", "archive", "storage", "library"]
+  },
+  {
+    "dir": "mods/stats",
+    "name": "Modding Space Mods — Live Statistics",
+    "description": "Live statistics of Modding Space mods in Starblast.",
+    "preview": "preview.png",
+    "category": "live",
+    "tags": ["mods", "stats", "statistics", "live", "modding space"]
+  },
+  {
+    "dir": "ship-tree-path-finder",
+    "name": "Ship Tree Path Finder",
+    "description": "Find the path to a specific ship in the Starblast ship tree.",
+    "preview": "preview.png",
+    "category": "reference",
+    "tags": ["ship", "tree", "path", "upgrade", "finder"]
+  },
+  {
+    "dir": "sscv",
+    "name": "Ship Mod Export Code Converters",
+    "description": "Convert Ship Mod Export code to other text formats and code styles.",
+    "preview": "preview.png",
+    "category": "modding",
+    "tags": ["ship", "mod", "export", "converter", "code"]
+  },
+  {
+    "dir": "ecp",
+    "name": "ECP Icon Viewer",
+    "description": "Gallery of every ECP icon in Starblast, plus a tester for your custom icon.",
+    "preview": "preview.png",
+    "category": "reference",
+    "tags": ["ecp", "icon", "gallery", "viewer", "customization"]
+  },
+  {
+    "dir": "serverstatus",
+    "name": "Servers — Live Status",
+    "description": "Live status of Starblast servers.",
+    "preview": "preview.png",
+    "category": "live",
+    "tags": ["server", "status", "live", "uptime"]
+  },
+  {
+    "dir": "starblast-modding",
+    "name": "starblast-modding Documentation",
+    "description": "A powerful JavaScript library for interacting with the Starblast Modding API.",
+    "preview": "banner.png",
+    "category": "modding",
+    "tags": ["docs", "documentation", "library", "api", "javascript"]
+  },
+  {
+    "dir": "discord-servers",
+    "name": "Discord Servers List",
+    "description": "Community list of Starblast Discord servers, filterable by region and type.",
+    "preview": "preview.png",
+    "category": "community",
+    "tags": ["discord", "clan", "community", "server", "list"]
+  }
 ]

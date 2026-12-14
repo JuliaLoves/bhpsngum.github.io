@@ -3,13 +3,27 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
-  <meta name="description" content="A curated collection of Starblast tools and utilities.">
+  <meta name="description" content="A curated collection of Starblast tools: map editor, mods archive, live server status, ECP icon viewer, ship tree path finder, modding docs and more.">
   <meta property="og:site_name" content="Bhpsngum's Tools and Utilities">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Starblast Tools and Utilities">
-  <meta property="og:description" content="A collection of Starblast tools and utilities by Bhpsngum.">
+  <meta property="og:description" content="A collection of community Starblast tools and utilities. Pick a tool and get straight to it.">
+  <meta property="og:url" content="https://julialoves.github.io/bhpsngum.github.io/starblast/">
+  <meta property="og:image" content="https://julialoves.github.io/bhpsngum.github.io/Starblastio_background18.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Starblast Tools and Utilities">
+  <meta name="twitter:description" content="A collection of community Starblast tools and utilities. Pick a tool and get straight to it.">
+  <meta name="twitter:image" content="https://julialoves.github.io/bhpsngum.github.io/Starblastio_background18.jpg">
+  <link rel="canonical" href="https://julialoves.github.io/bhpsngum.github.io/starblast/">
   <title>Starblast Tools — Bhpsngum</title>
-  <link rel="icon" href="../icon.png"><link rel="stylesheet" href="../web.css">
+  <link rel="icon" href="../icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../Starblastio_background18.jpg">
+  <link rel="stylesheet" href="../web.css">
+  <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
+  <noscript><style>.toolbar{display:none!important}</style></noscript>
 </head>
 <body>
   <header class="site-header">
@@ -17,9 +31,42 @@
     <nav class="site-nav" aria-label="Main navigation"><a href="../">Home</a><a href="./" aria-current="page">Starblast tools</a><a href="../util/">Utilities</a><a href="https://github.com/Bhpsngum/" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
   </header>
   <main class="page-shell">
-    <section class="hero"><p class="eyebrow">Explore / Starblast</p><h1 id="title">Starblast tools.</h1><p class="lead">A collection of community tools, game utilities and resources. Pick a tool and get straight to it.</p></section>
-    <div id="tools" aria-live="polite"><p id="welcome-text" class="muted">Loading tools…</p></div>
+    <section class="hero">
+      <p class="eyebrow">Explore / Starblast</p>
+      <h1 id="title">Starblast tools.</h1>
+      <p class="lead">A collection of community tools, game utilities and resources. Pick a tool and get straight to it.</p>
+      <p class="hero-stats" id="tool-stats">9 tools · 5 categories · free to use</p>
+    </section>
+
+    <div class="toolbar" role="search" aria-label="Find a tool">
+      <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm10 3-5.2-5.2"/></svg>
+        <input type="search" id="tool-search" placeholder="Search tools…  (press /)" aria-label="Search tools" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="chips" id="tool-filters" role="group" aria-label="Filter by category"></div>
+      <p class="tool-count" id="tool-count" aria-live="polite"></p>
+    </div>
+
+    <p id="welcome-text" class="muted" role="status">Loading tools…</p>
+    <div id="tools">
+      <noscript>
+        <div class="noscript-list panel">
+          <h2>Starblast tools</h2>
+          <ul>
+            <li><a href="mapeditor/">Starblast Map Editor</a> — Create and edit custom Starblast maps.</li>
+            <li><a href="mods/">Starblast Mods Archive</a> — A regularly updated storage of Starblast mods.</li>
+            <li><a href="mods/stats/">Modding Space Mods — Live Statistics</a> — Live statistics of Modding Space mods.</li>
+            <li><a href="ship-tree-path-finder/">Ship Tree Path Finder</a> — Find the path to a specific ship.</li>
+            <li><a href="sscv/">Ship Mod Export Code Converters</a> — Convert Ship Mod Export code to other formats.</li>
+            <li><a href="ecp/">ECP Icon Viewer</a> — Gallery of every ECP icon, plus a custom icon tester.</li>
+            <li><a href="serverstatus/">Servers — Live Status</a> — Live status of Starblast servers.</li>
+            <li><a href="starblast-modding/">starblast-modding Documentation</a> — JavaScript library for the Modding API.</li>
+            <li><a href="discord-servers/">Discord Servers List</a> — Community list of Starblast Discord servers.</li>
+          </ul>
+        </div>
+      </noscript>
+    </div>
   </main>
-  <footer class="site-footer"><a href="../">← Back to home</a><span> · Starblast tools by Bhpsngum</span></footer>
+  <footer class="site-footer"><a href="../">← Back to home</a><span> · Starblast tools by Bhpsngum · </span><a href="https://github.com/JuliaLoves/bhpsngum.github.io/issues/new" target="_blank" rel="noopener noreferrer">Suggest a tool ↗</a></footer>
 </body>
 </html>

@@ -116,7 +116,7 @@
                   let u=namespace[i];
                   if (x.toLowerCase().startsWith(u+"=") && !key[u])
                   {
-                    key[u] = x.replace(u+"=","bi","");
+                    key[u] = x.slice(u.length + 1);
                     return;
                   }
                 }
@@ -145,7 +145,7 @@
             Search: for (let y of x.author)
               for (let z of y.name)
                 if (t=processKey(z).includes(aKey),t) break Search;
-          return (!key.name || processKey(x.name+" "+x.abbreviation).includes(processKey(key.name))) && t;
+          return (!key.name || processKey(x.name+" "+(x.abbreviation||"")).includes(processKey(key.name))) && t;
         });
         let type = ["event"], quan = {};
         res.map(mod => {

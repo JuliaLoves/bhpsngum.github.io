@@ -4,12 +4,12 @@
   "description": "Dowloadable image gallery of all ecp icons in Starblast.",
   "icons": [
     {
-      "src": "/starblast/ecp/icon.png",
+      "src": "icon.png",
       "sizes": "224x224",
       "type": "image/png"
     }
   ],
-  "start_url": "/starblast/ecp/index.html",
+  "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",
   "theme_color": "#666666",

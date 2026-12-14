@@ -1,15 +1,17 @@
+// Paths are relative to this service worker's location so they resolve
+// correctly both on a root domain and on a GitHub Pages project site.
 var imports = [
-  "/starblast/ecp/",
-  "/starblast/ecp/index.html",
-  "/starblast/ecp/icon.png",
-  "/starblast/ecp/style.css",
-  "/starblast/ecp/ecp_pwa.json",
-  "/serviceWorker.js",
+  "./",
+  "./index.html",
+  "./icon.png",
+  "./style.css",
+  "./ecp_pwa.json",
+  "../../serviceWorker.js",
   "https://cdn.jsdelivr.net/gh/jquery/jquery/dist/jquery.min.js",
-  "https://kit.fontawesome.com/ccd821e6cb.js",,
+  "https://kit.fontawesome.com/ccd821e6cb.js",
   "https://starblast.data.neuronality.com/fonts/starblast-glyphs.ttf?v=1",
-  "/starblast/ecp/script.js",
-  "/starblast/ecp/customization.js"
+  "./script.js",
+  "./customization.js"
 ];
 
 const cacheName = "ECPOffline";

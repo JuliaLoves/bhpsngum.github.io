@@ -78,3 +78,23 @@
 
   prettyPrint()
 })()
+
+// Mobile navigation toggle: the off-canvas drawer defined in
+// styles/jsdoc-default.css (@media <= 680px) had no button to open it.
+// Leading semicolon guards against ASI merging this with the IIFE above.
+;(function () {
+  var nav = document.querySelector("nav");
+  if (!nav || document.querySelector(".navicon-button")) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "navicon-button";
+  btn.setAttribute("aria-label", "Toggle navigation");
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = "&#9776;";
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("nav-open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.innerHTML = open ? "&times;" : "&#9776;";
+  });
+  document.body.appendChild(btn);
+})();

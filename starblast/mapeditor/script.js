@@ -1517,7 +1517,9 @@ window.t = (function(){
   StarblastMap.Buttons.randomMaze.on("click", function() {
     StarblastMap.load(StarblastMap.randomMaze().split("\n"), false, false, true);
   });
-  StarblastMap.Engine.menu.hide();
+  // On phones start with the sidebar collapsed so the map gets the full width
+  // (the menu itself becomes a fixed overlay drawer under 768px).
+  StarblastMap.Engine.menu.hide(window.innerWidth <= 768 && localData.getItem("hideMenu") == null ? !0 : void 0);
   $("#show-menu").on("click", function(){StarblastMap.Engine.menu.hide(!1)});
   $("#hide-menu").on("click", function(){StarblastMap.Engine.menu.hide(!0)});
   StarblastMap.background.alphaInput.on("change", function(){StarblastMap.background.checkAlpha(StarblastMap.background.alphaInput.val())});

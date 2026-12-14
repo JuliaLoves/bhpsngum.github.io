@@ -229,4 +229,14 @@ textarea::placeholder{
 @media (max-width: 980px){
   .grid{ grid-template-columns: 1fr; }
   .field{ min-width: 220px; }
+
+  /* let the page scroll instead of squeezing two panes into one viewport */
+  .app{ height: auto; min-height: 100%; }
+  .grid{ grid-template-rows: minmax(360px, auto) minmax(360px, auto); }
+  .pane .CodeMirror{ height: 320px; }
+  textarea{ height: 320px; }
+
+  .topbar{ flex-direction: column; align-items: stretch; }
+  .toolbar{ justify-content: flex-start; }
+  .brand .title{ font-size: 15px; }
 }

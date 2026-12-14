@@ -588,3 +588,16 @@ fieldset legend {
         padding: 6px;
     }
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    /* turn the sidebar into an overlay drawer so the map keeps the full width */
+    #menu {
+        position: fixed !important;
+        left: 0;
+        top: 0;
+        border-radius: 0;
+        background: #181a1b;
+        box-shadow: 6px 0 24px rgba(0, 0, 0, 0.45);
+    }
+}

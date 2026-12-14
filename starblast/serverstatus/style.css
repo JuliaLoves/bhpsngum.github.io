@@ -208,3 +208,31 @@ button:focus {
     outline: none;
     box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    :root {
+        --width: calc(100vw - 70px);
+        --margin: 10px;
+        --padding: 12px;
+        --fieldset-padding: 8px;
+    }
+
+    #status,
+    #title {
+        margin-left: 15pt;
+        margin-right: 15pt;
+    }
+
+    #status {
+        font-size: 13pt;
+    }
+
+    legend {
+        font-size: 110%;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}

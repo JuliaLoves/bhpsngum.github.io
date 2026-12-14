@@ -215,3 +215,23 @@ button:focus {
   background-color: #25333b;
   color: #e6e6e6;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+    #ship-choose {
+        width: min(250px, 86vw);
+    }
+
+    #results {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #results table {
+        min-width: 640px;
+    }
+
+    #pds {
+        font-size: 75%;
+    }
+}

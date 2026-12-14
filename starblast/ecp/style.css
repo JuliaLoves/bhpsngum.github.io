@@ -204,3 +204,36 @@ i {
 	border-bottom: 2px solid white;
 	text-align: center;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+	#customization-modal > #modal-content {
+		width: 92%;
+		left: 4%;
+		top: 10%;
+		height: 80%;
+		padding: 6pt;
+		overflow-y: auto;
+	}
+
+	#customization-table td {
+		padding: 3pt;
+	}
+
+	#customization-table td * {
+		margin: 3pt;
+	}
+
+	i {
+		font-size: 200%;
+	}
+
+	#infobox {
+		padding: 2%;
+		font-size: 90%;
+	}
+
+	#init {
+		font-size: 80%;
+	}
+}

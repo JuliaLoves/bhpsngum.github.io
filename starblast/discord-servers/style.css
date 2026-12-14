@@ -157,3 +157,39 @@ a, a:hover {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* ---------- Mobile ---------- */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  #servers-list {
+    min-width: 640px;
+  }
+
+  #servers-list tr > :nth-child(5):not(th),
+  #servers-list tr > :nth-child(6):not(th) {
+    max-width: 45vw;
+  }
+
+  #modal {
+    left: 5%;
+    top: 8%;
+    width: 90%;
+    height: 84%;
+  }
+
+  #filter {
+    padding: 8px;
+  }
+
+  table {
+    font-size: 85%;
+  }
+}

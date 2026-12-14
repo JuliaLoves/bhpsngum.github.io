@@ -34,3 +34,26 @@
     top: 50%;
     transform: translateY(-50%);
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    #navbar {
+        padding-left: 3%;
+        padding-right: 3%;
+        white-space: nowrap;
+    }
+
+    #navbar h1 {
+        font-size: 1.1em;
+    }
+
+    #navbar .a_button {
+        font-size: 0.7em;
+        padding: 0.3em 0.5em;
+    }
+
+    #versions {
+        font-size: 0.75em;
+        max-width: 34vw;
+    }
+}

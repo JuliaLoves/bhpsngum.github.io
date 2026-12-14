@@ -128,3 +128,26 @@ table {
     scrollbar-width: thin;
     scrollbar-color: #33A1DE rgba(47, 79, 79, 0.7);
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    :root {
+        --width: calc(100vw - 70px);
+        --margin: 10px;
+        --padding: 12px;
+    }
+
+    #status,
+    #title {
+        margin-left: 15pt;
+        margin-right: 15pt;
+    }
+
+    #status {
+        font-size: 13pt;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}

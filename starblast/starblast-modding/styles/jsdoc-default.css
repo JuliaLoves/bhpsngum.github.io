@@ -2,7 +2,7 @@
 
 * {
   box-sizing: border-box;
-  background-color: #292929;
+  background-color: #0e1626;
   color: whitesmoke;
 }
 
@@ -22,7 +22,7 @@ body {
 
 a,
 a:active {
-  color: #0095dd;
+  color: #78a9ff;
   text-decoration: none;
 }
 
@@ -85,7 +85,7 @@ h6 {
 
 tt, code, kbd, samp {
   font-family: Consolas, Monaco, 'Andale Mono', monospace;
-  background: #f4f4f4;
+  background: #152238;
   padding: 1px 5px;
   border-radius: 5px;
 }
@@ -134,6 +134,9 @@ nav {
   overflow: auto;
   position: fixed;
   height: 100%;
+  background-color: #101a2b;
+  border-right: 1px solid rgba(164, 190, 230, .14);
+  z-index: 3;
 }
 
 nav h3 {
@@ -167,7 +170,7 @@ nav ul a:active {
 
 nav ul a:hover,
 nav ul a:active {
-  color: hsl(200, 100%, 43%) !important;
+  color: #70e1dc !important;
   text-decoration: none;
 }
 
@@ -202,11 +205,11 @@ nav h2 {
 nav > h2 > a {
    display: block;
    margin: 10px 0 -10px;
-   color: hsl(202, 71%, 50%) !important;
+   color: #78a9ff !important;
 }
 
 footer {
-  color: hsl(0, 0%, 28%);
+  color: #9aaac2;
   margin-left: 250px;
   display: block;
   padding: 15px;
@@ -229,7 +232,7 @@ footer {
 
 .important {
   font-weight: bold;
-  color: #950B02;
+  color: #ff858d;
 }
 
 .yes-def {
@@ -293,7 +296,7 @@ footer {
 
 .prettyprint {
   font-size: 13px;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(164, 190, 230, .22);
   border-radius: 3px;
   box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.05);
   overflow: auto;
@@ -308,7 +311,7 @@ footer {
   line-height: 18px;
   display: block;
   margin: 0;
-  color: #c82829;
+  color: #9bc1ff;
 }
 
 .prettyprint > code {
@@ -340,7 +343,7 @@ footer {
 }
 
 .prettyprint.linenums li {
-   border-left: 3px #ddd solid
+   border-left: 3px rgba(164, 190, 230, .3) solid
 }
 
 .prettyprint.linenums li.selected, .prettyprint.linenums li.selected * {
@@ -356,7 +359,7 @@ footer {
 
 .params, .props {
   border-spacing: 0;
-  border: 1px solid #ddd;
+  border: 1px solid rgba(164, 190, 230, .22);
   border-collapse: collapse;
   border-radius: 3px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
@@ -365,7 +368,7 @@ footer {
 }
 
 .params .name, .props .name, .name code {
-   color: #c82829;
+   color: #9bc1ff;
    font-family: Consolas, Monaco, 'Andale Mono', monospace;
    font-size: 100%;
 }
@@ -415,7 +418,7 @@ dl.param-type {
 }
 
 .disabled {
-  color: #454545
+  color: #64748b
 }
 
 /* navicon button */
@@ -423,7 +426,7 @@ dl.param-type {
   display: none;
   position: relative;
   padding: 2.0625rem 1.5rem;
-  background-color: #0095dd;
+  background-color: #78a9ff;
   transition: 0.25s;
   cursor: pointer;
   user-select: none;
@@ -558,7 +561,7 @@ dl.param-type {
   }
 
   .navicon-button {
-    background-color: #0095dd;
+    background-color: #78a9ff;
     color: #fff;
     border: 0;
     display: inline-block;
@@ -611,9 +614,9 @@ dl.param-type {
 }
 
 code {
-  color: #c82829;
+  color: #9bc1ff;
 }
 
 .makeit-blue {
- color: #0095dd;
+ color: #78a9ff;
 }

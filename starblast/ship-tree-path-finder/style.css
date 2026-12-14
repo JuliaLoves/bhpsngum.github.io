@@ -71,8 +71,8 @@ body {
 table {
     width: 100%;
     text-align: center;
-    background-color: #25333b;
-    border: 1px solid #4e595f;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
     border-spacing: 0.5vmax;
 }
 
@@ -81,12 +81,13 @@ table>tbody>tr>* {
 }
 
 table>tbody>tr>th {
-    background-color: #ced7dc;
-    color: #2a2d2f;
+    background-color: var(--surface-raised);
+    color: var(--text);
+    text-align: center;
 }
 
 table>tbody>tr>td {
-    background-color: rgba(0, 0, 0, .3);
+    background-color: rgba(5, 11, 22, .55);
 }
 
 table>tbody>tr>th:nth-child(1) {

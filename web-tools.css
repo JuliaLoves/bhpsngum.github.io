@@ -1,0 +1,256 @@
+/* ============================================================
+   web-tools.css — the shared design-system skin for tool pages.
+   Load it AFTER the tool's own stylesheet: here every rule is at
+   least as specific as the tool's generic element rules, so colors,
+   fonts and controls become uniform, while ID/class-specific tool
+   rules (layout, widgets) keep working untouched.
+   Tokens mirror /web.css so the whole site speaks one language.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #080d18;
+  --surface: #101a2b;
+  --surface-raised: #152238;
+  --surface-soft: rgba(21, 34, 56, .72);
+  --text: #edf3ff;
+  --muted: #9aaac2;
+  --line: rgba(164, 190, 230, .14);
+  --accent: #78a9ff;
+  --accent-strong: #9bc1ff;
+  --cyan: #70e1dc;
+  --danger: #ff858d;
+  --radius: 18px;
+  --shadow: 0 18px 55px rgba(0, 0, 0, .28);
+  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(120, 169, 255, .25); }
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  background-color: var(--bg); /* background-images set by tools stay intact */
+  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(120, 169, 255, .35); color: var(--text); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); margin: .55em 0 .5em; }
+h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); margin: .7em 0 .5em; }
+h3 { font-size: clamp(1.05rem, 2.5vw, 1.3rem); margin: .6em 0 .4em; }
+
+a { color: var(--accent-strong); text-decoration: none; transition: color .2s ease; }
+a:hover { color: var(--cyan); }
+
+p { margin: .6em 0; }
+
+code, kbd, samp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(120, 169, 255, .12);
+  padding: .1em .4em;
+  border-radius: 6px;
+  font-size: .92em;
+}
+
+img { max-width: 100%; }
+
+/* ---------- Controls ---------- */
+button, input, select, textarea { font: inherit; }
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid rgba(120, 169, 255, .34);
+  border-radius: 12px;
+  color: #07101f;
+  background: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+button:hover, .button:hover {
+  transform: translateY(-2px);
+  background: var(--accent-strong);
+  box-shadow: 0 8px 24px rgba(120, 169, 255, .2);
+  color: #07101f;
+}
+button:disabled, .button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+button:disabled:hover, .button:disabled:hover {
+  transform: none;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input:not([type]),
+select,
+textarea,
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: rgba(5, 11, 22, .65);
+  transition: border-color .2s, box-shadow .2s;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+}
+::placeholder { color: var(--muted); opacity: .8; }
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+input:not([type]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(120, 169, 255, .55);
+  box-shadow: 0 0 0 3px rgba(120, 169, 255, .18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+select {
+  cursor: pointer;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+select option { background: var(--surface); color: var(--text); }
+
+/* ---------- Data tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th {
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+}
+table td { color: var(--text); }
+
+/* ---------- Fieldsets ---------- */
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  background: rgba(16, 26, 43, .5);
+}
+legend {
+  padding: 0 8px;
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* ---------- "All tools" back link (injected in every tool page) ---------- */
+.tool-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 4px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.tool-back:hover {
+  color: var(--text);
+  border-color: rgba(120, 169, 255, .45);
+  background: var(--surface-raised);
+}
+
+/* ---------- Scrollbars ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 169, 255, .5) var(--surface);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 169, 255, .45);
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  h1 { margin: .4em 0 .45em; }
+  h2 { margin: .55em 0 .4em; }
+
+  button, .button { padding: 10px 14px; }
+  fieldset { padding: 10px 12px; margin: 10px 0; }
+
+  /* 16px inputs stop iOS Safari from zooming the page on focus */
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  input:not([type]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .tool-back { margin-top: 12px; }
+}

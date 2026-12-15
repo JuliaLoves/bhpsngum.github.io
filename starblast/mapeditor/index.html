@@ -107,13 +107,13 @@
             <div id="container0" class="container"
               style="flex: 1 1 auto; display: flex; flex-direction: column; overflow-y: auto; min-width: 0; padding: 20px; gap: 15px;">
               <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                <button id="exportText" style="flex: 0 0 auto;"><i class="fas fa-fw fa-download"></i></button>
-                <button id="copyText" style="flex: 0 0 auto;"><i class="fas fa-fw fa-clipboard"></i></button>
-                <button style="flex: 0 0 auto;"><label id="loadMap1" for="loadMap" style="cursor:pointer"><i
+                <button id="exportText" style="flex: 0 0 auto;" title="Download map as text" aria-label="Download map as text"><i class="fas fa-fw fa-download"></i></button>
+                <button id="copyText" style="flex: 0 0 auto;" title="Copy map text" aria-label="Copy map text"><i class="fas fa-fw fa-clipboard"></i></button>
+                <button style="flex: 0 0 auto;" title="Load map from file" aria-label="Load map from file"><label id="loadMap1" for="loadMap" style="cursor:pointer"><i
                       class="fas fa-fw fa-upload"></i></label></button>
-                <button id="importFromClipboard" style="flex: 0 0 auto;"><i class="fas fa-fw fa-paste"></i></button>
+                <button id="importFromClipboard" style="flex: 0 0 auto;" title="Import map from clipboard" aria-label="Import map from clipboard"><i class="fas fa-fw fa-paste"></i></button>
                 <button id="allowShift"
-                  style="flex: 0 0 auto; position: relative; display: flex; align-items: center; justify-content: center;">
+                  style="flex: 0 0 auto; position: relative; display: flex; align-items: center; justify-content: center;" title="Toggle shift tool" aria-label="Toggle shift tool">
                   <i class="fas fa-fw fa-arrows-alt"></i>
                   <i class="fas fa-fw fa-times" id="allowShiftInd"
                     style="position: absolute; bottom: 2px; right: 2px; font-size: 0.7em;"></i>
@@ -126,15 +126,15 @@
                   <fieldset id="alignments-preset">
                     <legend>Alignment</legend>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 150px;">
-                      <button id="align-left-left"><i class="fas fa-fw fa-align-right fa-rotate-180"></i></button>
-                      <button id="align-center-left"><i class="fas fa-fw fa-align-center fa-rotate-180"></i></button>
-                      <button id="align-right-left"><i class="fas fa-fw fa-align-left fa-rotate-180"></i></button>
-                      <button id="align-left-center"><i class="fas fa-fw fa-outdent"></i></button>
-                      <button id="align-center-center"><i class="fas fa-fw fa-align-justify"></i></button>
-                      <button id="align-right-center"><i class="fas fa-fw fa-indent"></i></button>
-                      <button id="align-left-right"><i class="fas fa-fw fa-align-left"></i></button>
-                      <button id="align-center-right"><i class="fas fa-fw fa-align-center"></i></button>
-                      <button id="align-right-right"><i class="fas fa-fw fa-align-right"></i></button>
+                      <button id="align-left-left" title="Alignment: left-left" aria-label="Alignment: left-left"><i class="fas fa-fw fa-align-right fa-rotate-180"></i></button>
+                      <button id="align-center-left" title="Alignment: center-left" aria-label="Alignment: center-left"><i class="fas fa-fw fa-align-center fa-rotate-180"></i></button>
+                      <button id="align-right-left" title="Alignment: right-left" aria-label="Alignment: right-left"><i class="fas fa-fw fa-align-left fa-rotate-180"></i></button>
+                      <button id="align-left-center" title="Alignment: left-center" aria-label="Alignment: left-center"><i class="fas fa-fw fa-outdent"></i></button>
+                      <button id="align-center-center" title="Alignment: center-center" aria-label="Alignment: center-center"><i class="fas fa-fw fa-align-justify"></i></button>
+                      <button id="align-right-center" title="Alignment: right-center" aria-label="Alignment: right-center"><i class="fas fa-fw fa-indent"></i></button>
+                      <button id="align-left-right" title="Alignment: left-right" aria-label="Alignment: left-right"><i class="fas fa-fw fa-align-left"></i></button>
+                      <button id="align-center-right" title="Alignment: center-right" aria-label="Alignment: center-right"><i class="fas fa-fw fa-align-center"></i></button>
+                      <button id="align-right-right" title="Alignment: right-right" aria-label="Alignment: right-right"><i class="fas fa-fw fa-align-right"></i></button>
                     </div>
                   </fieldset>
                   <fieldset id="custom-alignments">
@@ -147,7 +147,7 @@
                     </div>
                   </fieldset>
                   <button id="allowReplace"
-                    style="width: 100%; position: relative; display: flex; align-items: center; justify-content: center;">
+                    style="width: 100%; position: relative; display: flex; align-items: center; justify-content: center;" title="Toggle replace existing objects" aria-label="Toggle replace existing objects">
                     <i class="fas fa-fw fa-clone"></i>
                     <i class="fas fa-fw fa-times" id="allowReplaceInd"
                       style="position: absolute; bottom: 2px; right: 2px; font-size: 0.7em;"></i>
@@ -158,9 +158,9 @@
               <input id="loadMap" type="file" accept="text/plain,text/javascript" style="display: none;">
 
               <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                <button id="exportImage"><i class="fas fa-fw fa-images"></i></button>
-                <button id="copyImage"><i class="fas fa-fw fa-clipboard"></i></button>
-                <button id="permalink"><i class="fas fa-fw fa-link"></i></button>
+                <button id="exportImage" title="Export map image" aria-label="Export map image"><i class="fas fa-fw fa-images"></i></button>
+                <button id="copyImage" title="Copy map image" aria-label="Copy map image"><i class="fas fa-fw fa-clipboard"></i></button>
+                <button id="permalink" title="Copy permalink" aria-label="Copy permalink"><i class="fas fa-fw fa-link"></i></button>
               </div>
 
               <fieldset id="coordtype-select" style="margin: 0;">
@@ -192,7 +192,7 @@
                       style="width: 60px;"></input>
                   </label>
                   <button id="randomCheck"
-                    style="width: 100%; position: relative; display: flex; align-items: center; justify-content: center;">
+                    style="width: 100%; position: relative; display: flex; align-items: center; justify-content: center;" title="Toggle random asteroid sizes" aria-label="Toggle random asteroid sizes">
                     <i class="fas fa-fw fa-braille"></i>
                     <i class="fas fa-fw fa-times" id="rInd"
                       style="position: absolute; bottom: 2px; right: 2px; font-size: 0.7em;"></i>
@@ -205,10 +205,10 @@
               </fieldset>
 
               <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button id="undo"><i class="fas fa-fw fa-undo"></i></button>
-                <button id="redo"><i class="fas fa-fw fa-redo"></i></button>
-                <button id="clearMap"><i class="fas fa-fw fa-trash"></i></button>
-                <button id="random"><i class="fas fa-fw fa-random"></i></button>
+                <button id="undo" title="Undo" aria-label="Undo"><i class="fas fa-fw fa-undo"></i></button>
+                <button id="redo" title="Redo" aria-label="Redo"><i class="fas fa-fw fa-redo"></i></button>
+                <button id="clearMap" title="Clear map" aria-label="Clear map"><i class="fas fa-fw fa-trash"></i></button>
+                <button id="random" title="Generate random map" aria-label="Generate random map"><i class="fas fa-fw fa-random"></i></button>
               </div>
 
               <fieldset style="margin: 0;">
@@ -222,7 +222,7 @@
                     <legend>Game Mode</legend>
                     <select id="game_mode" style="width: 100%; max-width: 200px;"></select>
                   </fieldset>
-                  <button id="IDMapperApply" style="align-self: flex-start;"><i class="fas fa-fw fa-check"></i></button>
+                  <button id="IDMapperApply" style="align-self: flex-start;" title="Apply map ID" aria-label="Apply map ID"><i class="fas fa-fw fa-check"></i></button>
                 </div>
               </fieldset>
             </div>
@@ -237,9 +237,9 @@
               </div>
 
               <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button id="addBrush"><i class="fas fa-fw fa-plus"></i></button>
-                <button id="editBrush"><i class="fas fa-fw fa-edit"></i></button>
-                <button id="removeBrush"><i class="fas fa-fw fa-times"></i></button>
+                <button id="addBrush" title="Add custom brush" aria-label="Add custom brush"><i class="fas fa-fw fa-plus"></i></button>
+                <button id="editBrush" title="Edit custom brush" aria-label="Edit custom brush"><i class="fas fa-fw fa-edit"></i></button>
+                <button id="removeBrush" title="Remove custom brush" aria-label="Remove custom brush"><i class="fas fa-fw fa-times"></i></button>
               </div>
 
               <div id="BrushCode" style="display:none">
@@ -286,9 +286,9 @@
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                       <input id="bgI-input" type="file" accept="image/*">
                       <div style="display: flex; gap: 10px;">
-                        <button><label id="bgI-input1" for="bgI-input" style="cursor:pointer"><i
+                        <button title="Upload background image" aria-label="Upload background image"><label id="bgI-input1" for="bgI-input" style="cursor:pointer"><i
                               class="fas fa-fw fa-upload"></i></label></button>
-                        <button id="bgI-url"><i class="fas fa-fw fa-link"></i></button>
+                        <button id="bgI-url" title="Set background image from URL" aria-label="Set background image from URL"><i class="fas fa-fw fa-link"></i></button>
                       </div>
 
                       <div id="bgI-menu" style="display: flex; flex-direction: column; gap: 10px;">
@@ -320,7 +320,7 @@
                           </fieldset>
                         </div>
 
-                        <button id="bgI-clear" style="align-self: flex-start;"><i
+                        <button id="bgI-clear" style="align-self: flex-start;" title="Clear background image" aria-label="Clear background image"><i
                             class="fas fa-fw fa-times"></i></button>
                       </div>
                     </div>
@@ -338,7 +338,7 @@
 
                   <div style="display: flex; align-items: center; gap: 10px;">
                     <input type="checkbox" id="border-show">
-                    <button id="border-show1" onclick="document.getElementById('border-show').click();">
+                    <button id="border-show1" onclick="document.getElementById('border-show').click();" title="Toggle map border" aria-label="Toggle map border">
                       <i class="fas fa-fw fa-border-none" id="border-show-ind"></i>
                     </button>
                   </div>
@@ -348,10 +348,10 @@
             <div id="container4" class="container"
               style="flex: 1 1 auto; display: none; flex-direction: column; overflow-y: auto; min-width: 0; padding: 20px; gap: 15px;">
               <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button id="feedback"><i class="fas fa-fw fa-inbox"></i></button>
-                <button id="tutorial"><i class="fas fa-fw fa-book"></i></button>
-                <button id="changelog"><i class="fas fa-fw fa-list-ul"></i></button>
-                <button id="clear-local-data"><i class="fas fa-fw fa-trash"></i></button>
+                <button id="feedback" title="Send feedback" aria-label="Send feedback"><i class="fas fa-fw fa-inbox"></i></button>
+                <button id="tutorial" title="Open tutorial" aria-label="Open tutorial"><i class="fas fa-fw fa-book"></i></button>
+                <button id="changelog" title="View changelog" aria-label="View changelog"><i class="fas fa-fw fa-list-ul"></i></button>
+                <button id="clear-local-data" title="Clear local data" aria-label="Clear local data"><i class="fas fa-fw fa-trash"></i></button>
               </div>
             </div>
           </div>

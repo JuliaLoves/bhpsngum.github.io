@@ -82,7 +82,7 @@ h3 {
 .serverStatBox {
     display: inline-block;
     height: auto;
-    background: rgba(16, 26, 43, 0.78);
+    background: var(--surface-soft);
     border: 1px solid var(--line);
     font-size: 100%;
     backdrop-filter: blur(1px);

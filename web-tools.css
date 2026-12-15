@@ -7,29 +7,29 @@
    Tokens mirror /web.css so the whole site speaks one language.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap');
 
 :root {
   color-scheme: dark;
-  --bg: #080d18;
-  --surface: #101a2b;
-  --surface-raised: #152238;
-  --surface-soft: rgba(21, 34, 56, .72);
-  --text: #edf3ff;
-  --muted: #9aaac2;
-  --line: rgba(164, 190, 230, .14);
-  --accent: #78a9ff;
-  --accent-strong: #9bc1ff;
-  --cyan: #70e1dc;
+  --bg: #000000;
+  --surface: hsla(200, 50%, 10%, .72);
+  --surface-raised: hsla(200, 40%, 18%, .85);
+  --surface-soft: hsla(200, 50%, 12%, .6);
+  --text: hsla(200, 100%, 90%, .8);
+  --muted: hsla(200, 60%, 76%, .62);
+  --line: hsla(200, 50%, 70%, .32);
+  --accent: hsl(200, 100%, 65%);
+  --accent-strong: hsl(200, 100%, 85%);
+  --cyan: hsl(200, 90%, 80%);
   --danger: #ff858d;
-  --radius: 18px;
-  --shadow: 0 18px 55px rgba(0, 0, 0, .28);
-  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 6px;
+  --shadow: 0 0 6px hsl(200deg 100% 80%);
+  font-family: 'Play', Verdana, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(120, 169, 255, .25); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: hsla(200, 100%, 70%, .25); }
 
 html {
   min-width: 320px;
@@ -42,18 +42,24 @@ body {
   margin: 0;
   padding: 0;
   color: var(--text);
-  background-color: var(--bg); /* background-images set by tools stay intact */
-  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  text-shadow: 0 0 7px hsla(200, 100%, 80%, .5);
+  /* the game's starfield, served from the repo root */
+  background-color: #000;
+  background-image: url('Starblastio_background18.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Play', Verdana, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 641px) { body { background-attachment: fixed; } }
 
-::selection { background: rgba(120, 169, 255, .35); color: var(--text); }
+::selection { background: hsla(200, 100%, 70%, .4); color: #fff; }
 
 /* ---------- Typography ---------- */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Play', Verdana, system-ui, sans-serif;
   line-height: 1.2;
   letter-spacing: -.02em;
 }
@@ -61,14 +67,15 @@ h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); margin: .55em 0 .5em; }
 h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); margin: .7em 0 .5em; }
 h3 { font-size: clamp(1.05rem, 2.5vw, 1.3rem); margin: .6em 0 .4em; }
 
-a { color: var(--accent-strong); text-decoration: none; transition: color .2s ease; }
-a:hover { color: var(--cyan); }
+a { color: hsl(200, 50%, 80%); text-decoration: none; transition: color .2s ease, text-shadow .2s ease; }
+a:visited { color: hsl(200, 50%, 60%); }
+a:hover { color: #fff; text-shadow: 0 0 7px hsl(200deg 100% 80%); }
 
 p { margin: .6em 0; }
 
 code, kbd, samp {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  background: rgba(120, 169, 255, .12);
+  background: hsla(200, 100%, 70%, .12);
   padding: .1em .4em;
   border-radius: 6px;
   font-size: .92em;
@@ -86,30 +93,41 @@ button, .button {
   gap: 8px;
   min-height: 44px;
   padding: 10px 17px;
-  border: 1px solid rgba(120, 169, 255, .34);
-  border-radius: 12px;
-  color: #07101f;
-  background: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  color: hsla(200, 100%, 90%, .8);
+  background: radial-gradient(ellipse at center, hsla(200, 50%, 0%, 1) 0, hsla(200, 100%, 70%, .5) 150%);
+  box-shadow: 0 0 6px hsl(200deg 100% 80%);
+  text-shadow: 0 0 7px hsl(200deg 100% 80%);
   font-weight: 700;
   cursor: pointer;
-  transition: transform .2s, background .2s, box-shadow .2s;
+  transition: background .2s, box-shadow .2s, color .2s;
 }
 button:hover, .button:hover {
-  transform: translateY(-2px);
-  background: var(--accent-strong);
-  box-shadow: 0 8px 24px rgba(120, 169, 255, .2);
-  color: #07101f;
+  background: radial-gradient(ellipse at center, hsla(200, 50%, 0%, 1) 0, hsla(200, 100%, 70%, .5) 100%);
+  box-shadow: 0 0 8px hsl(200deg 100% 90%);
+  color: #fff;
+}
+button.danger, .btn-danger, .button.danger {
+  background: radial-gradient(ellipse at center, hsla(0, 50%, 0%, 1) 0, hsla(0, 100%, 70%, .5) 150%);
+  box-shadow: 0 0 6px hsl(0deg 100% 80%);
+  text-shadow: 0 0 7px hsl(0deg 100% 80%);
+}
+button.danger:hover, .btn-danger:hover, .button.danger:hover {
+  background: radial-gradient(ellipse at center, hsla(0, 50%, 0%, 1) 0, hsla(0, 100%, 70%, .5) 100%);
+  box-shadow: 0 0 8px hsl(0deg 100% 90%);
+  color: #fff;
 }
 button:disabled, .button:disabled {
   opacity: .55;
   cursor: not-allowed;
-  transform: none;
   box-shadow: none;
+  text-shadow: none;
 }
 button:disabled:hover, .button:disabled:hover {
-  transform: none;
-  background: var(--accent);
+  background: radial-gradient(ellipse at center, hsla(200, 50%, 0%, 1) 0, hsla(200, 100%, 70%, .5) 150%);
   box-shadow: none;
+  color: hsla(200, 100%, 90%, .8);
 }
 
 input[type="text"],
@@ -123,19 +141,21 @@ textarea,
   width: 100%;
   min-height: 44px;
   padding: 10px 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--text);
-  background: rgba(5, 11, 22, .65);
+  border: 1px solid hsla(200, 50%, 70%, .4);
+  border-radius: 4px;
+  color: hsla(200, 90%, 90%, .8);
+  background: linear-gradient(to top, hsla(200, 70%, 70%, .5) 0, hsla(200, 50%, 0%, 1) 20%, hsla(200, 50%, 0%, 1) 60%, hsla(200, 20%, 40%, .5) 100%);
+  box-shadow: 0 0 6px hsla(200, 80%, 80%, .55);
   transition: border-color .2s, box-shadow .2s;
 }
+textarea, pre, code, .CodeMirror { text-shadow: none; }
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--accent);
   width: 17px;
   height: 17px;
 }
-::placeholder { color: var(--muted); opacity: .8; }
+::placeholder { color: hsla(200, 10%, 80%, .45); opacity: 1; }
 
 input[type="text"]:focus,
 input[type="number"]:focus,
@@ -144,12 +164,12 @@ input:not([type]):focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: rgba(120, 169, 255, .55);
-  box-shadow: 0 0 0 3px rgba(120, 169, 255, .18);
+  border-color: hsl(200, 90%, 70%);
+  box-shadow: 0 0 8px hsl(200, 90%, 80%);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid hsl(200, 100%, 80%);
   outline-offset: 2px;
 }
 
@@ -166,7 +186,8 @@ table {
   border-collapse: collapse;
 }
 table th {
-  background: var(--surface-raised);
+  background: hsla(200, 70%, 70%, .1);
+  border-bottom: 3px solid hsla(200, 50%, 70%, .45);
   color: var(--text);
   font-weight: 600;
   text-align: left;
@@ -176,18 +197,28 @@ table td { color: var(--text); }
 /* ---------- Fieldsets ---------- */
 fieldset {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 14px 16px;
   margin: 14px 0;
-  background: rgba(16, 26, 43, .5);
+  background: linear-gradient(135deg, hsla(200, 30%, 10%, 1) 0, hsla(200, 30%, 30%, 1) 150%);
+  box-shadow: var(--shadow);
 }
 legend {
   padding: 0 8px;
-  color: var(--cyan);
+  color: hsl(200, 100%, 80%);
+  text-shadow: 0 0 6px hsl(200deg 100% 80% / .6);
   font-weight: 700;
   font-size: .78rem;
   letter-spacing: .08em;
   text-transform: uppercase;
+}
+
+/* panels & cards: the game's modal gradient with the signature glow */
+.panel, .card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, hsla(200, 30%, 10%, 1) 0, hsla(200, 30%, 30%, 1) 150%);
+  box-shadow: var(--shadow);
 }
 
 /* ---------- "All tools" back link (injected in every tool page) ---------- */
@@ -206,24 +237,27 @@ legend {
   transition: color .2s, border-color .2s, background .2s;
 }
 .tool-back:hover {
-  color: var(--text);
-  border-color: rgba(120, 169, 255, .45);
-  background: var(--surface-raised);
+  color: #fff;
+  border-color: hsl(200, 90%, 70%);
+  background: hsla(200, 50%, 50%, .8);
 }
 
 /* ---------- Scrollbars ---------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(120, 169, 255, .5) var(--surface);
+  scrollbar-color: hsla(200, 50%, 70%, .5) transparent;
 }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--surface); }
-::-webkit-scrollbar-thumb {
-  background: rgba(120, 169, 255, .45);
-  border-radius: 999px;
-  border: 2px solid var(--surface);
+::-webkit-scrollbar-track {
+  background: transparent;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
 }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-thumb {
+  background: hsla(200, 50%, 70%, .5);
+  border-radius: 0;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, .5);
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(200, 60%, 70%); }
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {

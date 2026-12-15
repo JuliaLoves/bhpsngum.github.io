@@ -2,7 +2,7 @@
 
 * {
   box-sizing: border-box;
-  background-color: #0e1626;
+  background-color: hsl(200, 50%, 5%);
   color: whitesmoke;
 }
 
@@ -22,7 +22,7 @@ body {
 
 a,
 a:active {
-  color: #78a9ff;
+  color: hsl(200, 100%, 65%);
   text-decoration: none;
 }
 
@@ -85,7 +85,7 @@ h6 {
 
 tt, code, kbd, samp {
   font-family: Consolas, Monaco, 'Andale Mono', monospace;
-  background: #152238;
+  background: hsl(200, 40%, 18%);
   padding: 1px 5px;
   border-radius: 5px;
 }
@@ -134,8 +134,8 @@ nav {
   overflow: auto;
   position: fixed;
   height: 100%;
-  background-color: #101a2b;
-  border-right: 1px solid rgba(164, 190, 230, .14);
+  background-color: hsl(200, 50%, 10%);
+  border-right: 1px solid hsla(200, 50%, 70%, .14);
   z-index: 3;
 }
 
@@ -170,7 +170,7 @@ nav ul a:active {
 
 nav ul a:hover,
 nav ul a:active {
-  color: #70e1dc !important;
+  color: hsl(200, 90%, 80%) !important;
   text-decoration: none;
 }
 
@@ -188,7 +188,7 @@ nav ul ul {
 
 nav ul ul a {
   color: #aaa;
-  border-left: 2px solid #6694af;
+  border-left: 2px solid hsl(200, 100%, 65%);
 }
 
 nav ul ul a,
@@ -205,11 +205,11 @@ nav h2 {
 nav > h2 > a {
    display: block;
    margin: 10px 0 -10px;
-   color: #78a9ff !important;
+   color: hsl(200, 100%, 65%) !important;
 }
 
 footer {
-  color: #9aaac2;
+  color: hsl(200, 60%, 76%);
   margin-left: 250px;
   display: block;
   padding: 15px;
@@ -296,7 +296,7 @@ footer {
 
 .prettyprint {
   font-size: 13px;
-  border: 1px solid rgba(164, 190, 230, .22);
+  border: 1px solid hsla(200, 50%, 70%, .22);
   border-radius: 3px;
   box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.05);
   overflow: auto;
@@ -311,7 +311,7 @@ footer {
   line-height: 18px;
   display: block;
   margin: 0;
-  color: #9bc1ff;
+  color: hsl(200, 100%, 85%);
 }
 
 .prettyprint > code {
@@ -343,7 +343,7 @@ footer {
 }
 
 .prettyprint.linenums li {
-   border-left: 3px rgba(164, 190, 230, .3) solid
+   border-left: 3px hsla(200, 50%, 70%, .3) solid
 }
 
 .prettyprint.linenums li.selected, .prettyprint.linenums li.selected * {
@@ -359,7 +359,7 @@ footer {
 
 .params, .props {
   border-spacing: 0;
-  border: 1px solid rgba(164, 190, 230, .22);
+  border: 1px solid hsla(200, 50%, 70%, .22);
   border-collapse: collapse;
   border-radius: 3px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
@@ -368,7 +368,7 @@ footer {
 }
 
 .params .name, .props .name, .name code {
-   color: #9bc1ff;
+   color: hsl(200, 100%, 85%);
    font-family: Consolas, Monaco, 'Andale Mono', monospace;
    font-size: 100%;
 }
@@ -418,7 +418,7 @@ dl.param-type {
 }
 
 .disabled {
-  color: #64748b
+  color: hsl(200, 60%, 76%)
 }
 
 /* navicon button */
@@ -426,7 +426,7 @@ dl.param-type {
   display: none;
   position: relative;
   padding: 2.0625rem 1.5rem;
-  background-color: #78a9ff;
+  background-color: hsl(200, 100%, 65%);
   transition: 0.25s;
   cursor: pointer;
   user-select: none;
@@ -561,7 +561,7 @@ dl.param-type {
   }
 
   .navicon-button {
-    background-color: #78a9ff;
+    background-color: hsl(200, 100%, 65%);
     color: #fff;
     border: 0;
     display: inline-block;
@@ -614,9 +614,9 @@ dl.param-type {
 }
 
 code {
-  color: #9bc1ff;
+  color: hsl(200, 100%, 85%);
 }
 
 .makeit-blue {
- color: #78a9ff;
+ color: hsl(200, 100%, 65%);
 }

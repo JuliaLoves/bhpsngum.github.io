@@ -59,7 +59,7 @@ img {
     margin: 10pt;
     margin-left: 0px;
     margin-right: 0px;
-    background: linear-gradient(145deg, rgba(22, 36, 59, .92), rgba(13, 23, 40, .92));
+    background: linear-gradient(135deg, hsla(200,30%,10%,1) 0, hsla(200,30%,30%,1) 150%);
     border: 1px solid var(--line);
     width: 100%;
     height: auto;
@@ -68,7 +68,7 @@ img {
 
 mn {
     margin: 0px;
-    background-color: rgba(120, 169, 255, .35);
+    background-color: hsla(200, 100%, 70%, .35);
 }
 
 ma {
